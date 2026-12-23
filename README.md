@@ -2,7 +2,7 @@ Terraform AWS Admin
 ===================
 
 [![Version](https://img.shields.io/github/v/tag/infrablocks/terraform-aws-admin?label=version&sort=semver)](https://github.com/infrablocks/terraform-aws-admin/tags)
-[![Build Pipeline](https://img.shields.io/circleci/build/github/infrablocks/terraform-aws-admin/main?label=build-pipeline)](https://app.circleci.com/pipelines/github/infrablocks/terraform-aws-admin?filter=all)
+[![Main](https://github.com/infrablocks/terraform-aws-admin/actions/workflows/main.yaml/badge.svg)](https://github.com/infrablocks/terraform-aws-admin/actions/workflows/main.yaml)
 [![Maintainer](https://img.shields.io/badge/maintainer-go--atomic.io-red)](https://go-atomic.io)
 
 A Terraform module for managing an admin user and group.
@@ -78,7 +78,7 @@ Development
 In order for the build to run correctly, a few tools will need to be installed
 on your development machine:
 
-* Ruby (3.1)
+* Ruby (3.3)
 * Bundler
 * git
 * git-crypt
@@ -105,9 +105,9 @@ brew install ruby-build
 echo 'eval "$(rbenv init - bash)"' >> ~/.bash_profile
 echo 'eval "$(rbenv init - zsh)"' >> ~/.zshrc
 eval "$(rbenv init -)"
-rbenv install 3.1.1
+rbenv install 3.3.11
 rbenv rehash
-rbenv local 3.1.1
+rbenv local 3.3.11
 gem install bundler
 
 # git, git-crypt, gnupg
@@ -218,16 +218,16 @@ To decrypt the resulting key:
 openssl rsa -in key.pem -out ssl.key
 ```
 
-#### Managing CircleCI keys
+#### Managing CI keys
 
-To encrypt a GPG key for use by CircleCI:
+To encrypt a GPG key for use by CI:
 
 ```bash
 openssl aes-256-cbc \
   -e \
   -md sha1 \
   -in ./config/secrets/ci/gpg.private \
-  -out ./.circleci/gpg.private.enc \
+  -out ./.github/gpg.private.enc \
   -k "<passphrase>"
 ```
 
@@ -237,7 +237,7 @@ To check decryption is working correctly:
 openssl aes-256-cbc \
   -d \
   -md sha1 \
-  -in ./.circleci/gpg.private.enc \
+  -in ./.github/gpg.private.enc \
   -k "<passphrase>"
 ```
 
